@@ -1,0 +1,12 @@
+{
+  "name": "ghostwire",
+  "version": "3.1.0",
+  "private": true,
+  "description": "Ghostwire transmission site with file-based persistence and admin control panel",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

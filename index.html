@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Ghostwire — signal from the static"><title>Ghostwire — Signal From The Static</title><link rel="stylesheet" href="style.css"></head><body><div class="scanlines"></div><div class="particles" id="particles"></div><header class="top"><span class="brand">GHOSTWIRE</span><span class="status-pill" id="statusPill"><span class="dot"></span><span id="statusText">checking</span></span></header><div class="hero"><h1>GHOSTWIRE</h1><div class="tagline">signal from the static</div><div class="hero-line"></div></div><main id="main"></main><footer class="footer">GHOSTWIRE · signal from the static · © 2026</footer><script src="app.js"></script><script>
+const pill=document.getElementById('statusPill'), statusText=document.getElementById('statusText'), main=document.getElementById('main');
+async function render(){
+  try{
+    const data=await fetchState(), live=!!data.isLive;
+    pill.classList.toggle('offline',!live); statusText.textContent=live?'online':'offline';
+    if(!live){main.innerHTML='<div class="maintenance-screen"><div class="maintenance-code">404</div><h2>Transmission unavailable</h2><p>This page is currently under maintenance.</p><div class="maintenance-by">maintenance by @hecker.xi</div><a class="instagram-btn" href="https://www.instagram.com/hecker.xi/?hl=en" target="_blank" rel="noopener">message @hecker.xi</a></div>';return}
+    const posts=(data.posts||[]).slice().sort((a,b)=>b.createdAt-a.createdAt);
+    if(!posts.length){main.innerHTML='<div class="empty-state">No transmissions yet. The wire is silent.</div>';return}
+    main.innerHTML=posts.map(p=>{let body='';if(p.type==='text')body='<p>'+escapeHtml(p.content)+'</p>';else if(p.type==='image')body='<img src="'+escapeHtml(p.content)+'" alt="'+escapeHtml(p.title)+'" loading="lazy">';else if(p.type==='video')body='<video controls playsinline preload="metadata" src="'+escapeHtml(p.content)+'"></video>';else body='<audio controls preload="metadata" src="'+escapeHtml(p.content)+'"></audio>';return '<article class="post"><div class="post-meta">'+formatDate(p.createdAt)+'</div><h2>'+escapeHtml(p.title)+'</h2>'+body+'<div class="post-signature">- @hecker.xi</div></article>'}).join('')
+  }catch(e){pill.classList.add('offline');statusText.textContent='error';main.innerHTML='<div class="maintenance-screen"><div class="maintenance-code">404</div><h2>Transmission unavailable</h2><p>The server is unavailable. Please try again.</p><div class="maintenance-by">maintenance by @hecker.xi</div><a class="instagram-btn" href="https://www.instagram.com/hecker.xi/?hl=en" target="_blank" rel="noopener">message @hecker.xi</a></div>'}
+}
+render();setInterval(render,3000);
+</script></body></html>
